@@ -108,7 +108,7 @@ xcrun devicectl device install app --device <udid> Platforms/AgOpenWeb.iOS/bin/R
 # Build Android APK
 dotnet build Platforms/AgOpenWeb.Android/AgOpenWeb.Android.csproj
 
-# Build entire solution
+# Build desktop development solution (no Android or iOS SDK required)
 dotnet build AgOpenWeb.slnx
 
 # Run tests

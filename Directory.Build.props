@@ -6,6 +6,10 @@
   -->
 
   <PropertyGroup>
+    <!-- The desktop solution also builds shared multi-targeted libraries directly.
+         Keep their mobile targets out of solution builds and design-time builds. -->
+    <DesktopOnly Condition="'$(DesktopOnly)' == '' And '$(SolutionFileName)' == 'AgOpenWeb.slnx'">true</DesktopOnly>
+
     <!--
       Activate the globalization analyzer category (CA1304/05/10/11)
       across every project. AnalysisModeGlobalization=All is a category-

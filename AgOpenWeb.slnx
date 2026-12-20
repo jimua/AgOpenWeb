@@ -4,9 +4,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Folder Name="/Platforms/">
-    <Project Path="Platforms/AgOpenWeb.Android/AgOpenWeb.Android.csproj" />
-  </Folder>
   <Folder Name="/SeederTerminal/">
     <Project Path="SeederTerminal/SeederTerminal.Android/SeederTerminal.Android.csproj" />
     <Project Path="SeederTerminal/SeederTerminal.Core/SeederTerminal.Core.csproj" />
@@ -40,7 +37,6 @@
     <Project Path="Tests/SeederTerminal.Core.Tests/SeederTerminal.Core.Tests.csproj" />
   </Folder>
   <Project Path="Platforms/AgOpenWeb.Desktop/AgOpenWeb.Desktop.csproj" />
-  <Project Path="Platforms/AgOpenWeb.iOS/AgOpenWeb.iOS.csproj" />
   <Project Path="Shared/AgOpenWeb.Models/AgOpenWeb.Models.csproj" />
   <Project Path="Shared/AgOpenWeb.Services/AgOpenWeb.Services.csproj" />
   <Project Path="Shared/AgOpenWeb.ViewModels/AgOpenWeb.ViewModels.csproj" />

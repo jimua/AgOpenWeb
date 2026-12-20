@@ -100,6 +100,17 @@ sudo pacman -S libx11 libxext libxrandr libxcursor libxi mesa alsa-lib fontconfi
 
 ## Building Desktop Application
 
+`AgOpenWeb.slnx` contains the desktop applications, shared backend, simulators and tests.
+It can be opened and built without the Android or iOS SDKs. Build the mobile heads
+directly through their respective `Platforms/AgOpenWeb.Android` and `Platforms/AgOpenWeb.iOS` projects.
+
+### Visual Studio
+
+Open `AgOpenWeb.slnx`, select the **SeederTerminal Desktop** launch profile and press F5.
+The reference launcher is also available through the **AgOpenWeb Desktop** profile.
+For SeederTerminal, install Node.js and run `npm ci` in `SeederTerminal/SeederTerminal.Web`
+once before the first build.
+
 ### Windows
 
 **Build (Debug):**

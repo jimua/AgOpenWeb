@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "SeederTerminal Desktop",
+    "Projects": [
+      {
+        "Path": "SeederTerminal\\SeederTerminal.Desktop\\SeederTerminal.Desktop.csproj",
+        "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "AgOpenWeb Desktop",
+    "Projects": [
+      {
+        "Path": "Platforms\\AgOpenWeb.Desktop\\AgOpenWeb.Desktop.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
