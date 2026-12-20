@@ -18,7 +18,6 @@
 </script>
 
 <div class="widget" class:compact>
-  <div class="label">{$_('driving')}</div>
   <div class="buttons">
     <button
       type="button"
@@ -54,12 +53,6 @@
     background: #cc121820;
     border-radius: 10px;
   }
-  .label {
-    margin-bottom: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #dce5ee;
-  }
   .buttons {
     display: flex;
     gap: 6px;
@@ -87,11 +80,8 @@
   .compact {
     padding: 4px 6px;
   }
-  .compact .label {
-    line-height: 14px;
-    margin-bottom: 3px;
-  }
   .compact .buttons {
+    flex-direction: column;
     gap: 4px;
   }
   .compact button {

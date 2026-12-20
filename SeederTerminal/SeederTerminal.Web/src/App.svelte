@@ -78,9 +78,8 @@
     </aside>
   {:else}
     <aside class="lane portrait">
-      <div class="portrait-controls">
+      <div class="portrait-speed">
         <SpeedWidget compact />
-        <DrivingControlsWidget compact />
       </div>
       <SeedRateWidget />
       <div class="portrait-map-gap" aria-hidden="true"></div>
@@ -88,8 +87,15 @@
     </aside>
   {/if}
 
-  <div class="cams">
-    <CameraControls />
+  <div class="cams" class:portrait={!landscape}>
+    {#if !landscape}
+      <div class="portrait-driving">
+        <DrivingControlsWidget compact />
+      </div>
+    {/if}
+    <div class="camera-controls">
+      <CameraControls />
+    </div>
   </div>
 {/if}
 
@@ -219,15 +225,11 @@
     flex-direction: column;
     gap: 5px;
   }
-  .lane > .portrait-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px;
+  .portrait-speed {
+    align-self: center;
+    /* Leave room for the edge controls even when they move up on short screens. */
+    width: min(210px, calc(100% - 120px));
     flex: none;
-    pointer-events: none;
-  }
-  .portrait-controls > :global(*) {
-    pointer-events: auto;
   }
   .lane > .portrait-map-gap {
     flex: 1 0 12px;
@@ -247,5 +249,24 @@
     right: calc(10px + var(--safe-r));
     bottom: calc(12px + var(--safe-b));
     z-index: 16;
+  }
+  .cams.portrait {
+    top: var(--safe-t);
+    bottom: var(--safe-b);
+    right: calc(4px + var(--safe-r));
+    display: grid;
+    /* Center Driving unless the bottom camera stack needs more room. */
+    grid-template-rows: minmax(0, 1fr) auto 1fr;
+    pointer-events: none;
+  }
+  .portrait-driving {
+    grid-row: 2;
+    pointer-events: auto;
+  }
+  .cams.portrait .camera-controls {
+    grid-row: 3;
+    align-self: end;
+    margin: 8px 6px 12px;
+    pointer-events: auto;
   }
 </style>
