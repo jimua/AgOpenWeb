@@ -81,4 +81,16 @@
   .dim {
     opacity: 0.75;
   }
+  @container (max-width: 190px) {
+    .top-row {
+      flex-wrap: wrap;
+      gap: 2px 4px;
+    }
+  }
+  @container (max-width: 145px) {
+    .rates-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
 </style>

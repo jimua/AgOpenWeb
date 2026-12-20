@@ -8,7 +8,7 @@
   let isSeedRate = $derived(metric === 'seedRate')
 </script>
 
-<div class="section-list">
+<div class="section-list" class:seed-rate-list={isSeedRate}>
   <div class="section-grid" class:split={sections.length > 6} style:--column-rows={Math.ceil(sections.length / 2)}>
     {#each sections as sec (sec.index)}
       {@const rate = isSeedRate ? sec.seedRateActual : sec.singulationPercent}
@@ -41,6 +41,13 @@
     grid-template-rows: repeat(var(--column-rows), 15px);
     grid-auto-flow: column;
     column-gap: 8px;
+  }
+  @container (max-width: 190px) {
+    .seed-rate-list .section-grid.split {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-flow: row;
+    }
   }
   .section-row {
     display: grid;

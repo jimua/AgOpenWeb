@@ -81,24 +81,31 @@
   }
   .compact {
     display: grid;
-    align-content: center;
+    grid-template-rows: auto 1fr auto 1fr;
+    row-gap: 2px;
     min-width: 0;
-    padding: 4px 6px;
+    padding: 6px;
   }
   .compact .top-row {
-    flex-wrap: wrap;
-    gap: 0 4px;
+    display: contents;
   }
   .compact .label {
+    grid-row: 1;
     font-size: 11px;
   }
   .compact .gnss {
+    grid-row: 4;
+    align-self: end;
+    justify-self: center;
     padding: 0 4px;
   }
   .compact .value {
+    grid-row: 2;
+    align-self: end;
     font-size: 26px;
   }
   .compact .unit {
+    grid-row: 3;
     line-height: 14px;
   }
 </style>

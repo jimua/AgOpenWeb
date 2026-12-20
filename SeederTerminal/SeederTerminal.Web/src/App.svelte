@@ -78,10 +78,10 @@
     </aside>
   {:else}
     <aside class="lane portrait">
-      <div class="portrait-speed">
+      <div class="portrait-top">
         <SpeedWidget compact />
+        <SeedRateWidget />
       </div>
-      <SeedRateWidget />
       <div class="portrait-map-gap" aria-hidden="true"></div>
       <SingulationWidget />
     </aside>
@@ -215,21 +215,37 @@
     flex-direction: column;
   }
   .lane.portrait {
+    --lane-width: 380px;
+    --lane-inset: max(10px, calc((100vw - var(--safe-l) - var(--safe-r) - var(--lane-width)) / 2));
     top: calc(52px + var(--safe-t));
     left: calc(10px + var(--safe-l));
     right: calc(10px + var(--safe-r));
     height: calc(100% - 64px - var(--safe-t) - var(--safe-b));
     height: calc(100dvh - 64px - var(--safe-t) - var(--safe-b));
-    max-width: 380px;
+    max-width: var(--lane-width);
     margin-inline: auto;
     flex-direction: column;
     gap: 5px;
   }
-  .portrait-speed {
-    align-self: center;
-    /* Leave room for the edge controls even when they move up on short screens. */
-    width: min(210px, calc(100% - 120px));
-    flex: none;
+  .lane > .portrait-top {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 6px;
+    min-height: 0;
+    max-height: 42dvh;
+    /* Keep the row clear of the drawer and driving controls on short screens. */
+    margin-inline-start: max(0px, calc(30px - var(--lane-inset)));
+    margin-inline-end: max(0px, calc(70px - var(--lane-inset)));
+    pointer-events: none;
+  }
+  .portrait-top > :global(*) {
+    pointer-events: auto;
+  }
+  .portrait-top > :global(.section-widget) {
+    container-type: inline-size;
+    min-width: 0;
+    max-height: none;
   }
   .lane > .portrait-map-gap {
     flex: 1 0 12px;
